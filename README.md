@@ -89,7 +89,8 @@ extensible plugins, and read-only Stellar/Soroban tooling. It is built increment
 - **CI pipeline** — lint (ruff), formatting (black), tests (pytest), and
   Docker image build on every push/PR.
 - **CodePilot Shield** — bounded, read-only malware signatures and suspicious-code
-  heuristics over imported project files, with confirmed/suggestion findings.
+  heuristics over imported project files, with a project-explorer tab, automatic
+  scan on import, activity events, and confirmed/suggestion findings.
 - **Clean UI** — dark, developer-focused theme with responsive vanilla CSS and
   progressive-enhancement JavaScript.
 
@@ -527,7 +528,7 @@ All configuration is environment-driven (see `.env.example`):
 | `IMPORT_JOBS_ASYNC` | `1` | Run imports in a background worker (client polls `progress`) |
 | `PROJECT_SKIP_DIRS`    | `.git,node_modules,…` | Directory basenames skipped on import |
 | `PROJECT_SKIP_SECRET_FILES` | `.env,.pem,…` | File names/prefixes skipped on import |
-| `MALWARE_SCAN_ENABLED` | `1` | Enable the CodePilot Shield scan endpoint |
+| `MALWARE_SCAN_ENABLED` | `1` | Enable the CodePilot Shield endpoint and automatic import scans |
 | `MALWARE_SCAN_MAX_FILES` | `500` | Max indexed files scanned per request |
 | `MALWARE_SCAN_MAX_CHARS` | `200000` | Max characters scanned per file |
 | `MALWARE_SCAN_MAX_FINDINGS` | `100` | Max findings returned per request |
