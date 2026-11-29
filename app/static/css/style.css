@@ -1716,6 +1716,32 @@ a:hover {
   font-size: 0.85rem;
 }
 
+.finding-list {
+  display: grid;
+  gap: 10px;
+}
+
+.finding-row {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.finding-heading {
+  margin-bottom: 6px;
+}
+
+.finding-row p {
+  margin: 6px 0 0;
+}
+
+.finding-row pre {
+  margin: 8px 0 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
 .trend-list {
   list-style: none;
   padding: 0;
