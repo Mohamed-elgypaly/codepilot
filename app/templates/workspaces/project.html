@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+
+{% block title %}{{ project.name }} - {{ config.APP_NAME }}{% endblock %}
+
+{% block content %}
+<div class="github-header">
+  <div>
+    <h1>
+      <a class="repo-breadcrumb" href="{{ url_for('workspaces.index') }}">Workspaces</a>
+      / <a class="repo-breadcrumb" href="{{ url_for('workspaces.detail', workspace_id=workspace.id) }}">{{ workspace.name }}</a>
+      / {{ project.name }}
+    </h1>
+    <p class="repo-meta">
+      {{ project.source }}{% if project.source_url %} · <span id="project-source-url">{{ project.source_url }}</span>{% endif %}
+      · <span id="project-status" class="project-status project-status-{{ project.status }}">{{ project.status }}</span>
+      {% if project.status == 'ready' %} · {{ project.file_count }} files{% endif %}
+    </p>
+  </div>
+  <button id="delete-project" class="btn btn-ghost btn-sm btn-danger" type="button">Delete</button>
+</div>
+
+<div class="project-layout">
+  <aside class="project-sidebar">
+    <div class="sidebar-header">
+      <h2>Files</h2>
+      <button id="refresh-tree" class="btn btn-ghost btn-sm" type="button" title="Reload tree">↻</button>
+    </div>
+    <div id="project-tree" class="project-tree"><p class="sidebar-empty">Loading files...</p></div>
+  </aside>
+
+  <section class="project-main">
+    <div class="repo-tabs" id="project-tabs">
+      <button class="repo-tab active" data-tab="files" type="button">Files</button>
+      <button class="repo-tab" data-tab="search" type="button">Search</button>
+      <button class="repo-tab" data-tab="chat" type="button">AI Chat</button>
+      <button class="repo-tab" data-tab="analysis" type="button">Analysis</button>
+      <button class="repo-tab" data-tab="stats" type="button">Stats</button>
+      <button class="repo-tab" data-tab="stellar" type="button">Stellar</button>
+      <button class="repo-tab" data-tab="discussion" type="button">Discussion</button>
+    </div>
+
+    <div id="tab-files" class="project-tab">
+      <div id="file-viewer" class="analysis-output">
+        <p class="sidebar-empty">Select a file on the left to view it.</p>
+      </div>
+    </div>
+
+    <div id="tab-search" class="project-tab" hidden>
+      <div class="repo-toolbar">
+        <input id="search-query" class="sidebar-search" type="search" placeholder="Search file names and contents...">
+        <select id="search-scope" class="prompt-filter" aria-label="Search scope">
+          <option value="all">Names + contents</option>
+          <option value="path">Names only</option>
+          <option value="content">Contents only</option>
+        </select>
+        <input id="search-language" class="sidebar-search" type="text" placeholder="Language (e.g. python)">
+        <label class="checkbox"><input type="checkbox" id="search-case"> Case sensitive</label>
+        <label class="checkbox"><input type="checkbox" id="search-regex"> Regex</label>
+        <button id="search-run" class="btn btn-primary btn-sm" type="button">Search</button>
+      </div>
+      <div id="search-results" class="search-results"><p class="sidebar-empty">Enter a query to search the project.</p></div>
+    </div>
+
+    <div id="tab-chat" class="project-tab" hidden>
+      <div id="review-summary" class="review-summary collab-panel">
+        <h3>Review threads</h3>
+        <p class="sidebar-empty">Loading review threads…</p>
+      </div>
+      <div id="project-chat-messages" class="chat-messages project-chat-messages">
+        <div class="chat-placeholder">
+          <p>Ask questions about this project. The assistant retrieves a bounded slice of context before answering.</p>
+        </div>
+      </div>
+      <div class="chat-composer">
+        <textarea id="project-chat-input" rows="3" placeholder="Ask about the project code, architecture, or bugs..."></textarea>
+        <div class="composer-actions">
+          <button id="project-chat-send" class="btn btn-primary" type="button">Send</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-analysis" class="project-tab" hidden>
+      <div class="repo-toolbar">
+        <button class="btn btn-ghost btn-sm analysis-btn active" data-kind="architecture" type="button">Architecture</button>
+        <button class="btn btn-ghost btn-sm analysis-btn" data-kind="bugs" type="button">Bugs</button>
+        <button class="btn btn-ghost btn-sm analysis-btn" data-kind="refactor" type="button">Refactor</button>
+        <button class="btn btn-ghost btn-sm analysis-btn" data-kind="tests" type="button">Tests</button>
+        <button class="btn btn-ghost btn-sm analysis-btn" data-kind="docs" type="button">Docs</button>
+        <button class="btn btn-ghost btn-sm analysis-btn" data-kind="dependencies" type="button">Dependencies</button>
+        <button class="btn btn-ghost btn-sm analysis-btn" data-kind="stellar" type="button">Stellar</button>
+        <button class="btn btn-ghost btn-sm analysis-btn" data-kind="stellar_security" type="button">Stellar Security</button>
+      </div>
+      <div id="analysis-output" class="analysis-output">
+        <p class="sidebar-empty">Choose an analysis to inspect the project.</p>
+      </div>
+    </div>
+
+    <div id="tab-stats" class="project-tab" hidden>
+      <div id="stats-output" class="analysis-output"><p class="sidebar-empty">Loading project health...</p></div>
+    </div>
+
+    <div id="tab-stellar" class="project-tab" hidden>
+      <div id="stellar-detection-output" class="analysis-output">
+        <p class="sidebar-empty">Loading Stellar/Soroban detection…</p>
+      </div>
+
+      <section id="stellar-live-panel" class="prompt-editor stellar-live-panel">
+        <h3>Live read-only Stellar data</h3>
+        <p class="field-hint">
+          Network status and the account/contract/ledger lookups below use the
+          configured Stellar network (never a URL from this project). Supported
+          contract-data/code XDR is decoded into a structured view; raw XDR is
+          shown bounded. Nothing here signs, simulates, or submits.
+        </p>
+        <div class="repo-toolbar">
+          <button id="stellar-network-refresh" class="btn btn-ghost btn-sm" type="button">Refresh network status</button>
+        </div>
+        <div id="stellar-network-output"><p class="sidebar-empty">Loading network status…</p></div>
+
+        <div class="repo-toolbar">
+          <input id="stellar-account-input" class="sidebar-search" type="text" placeholder="G… account address">
+          <button id="stellar-account-btn" class="btn btn-primary btn-sm" type="button">Inspect account</button>
+        </div>
+        <div id="stellar-account-output"></div>
+
+        <div class="repo-toolbar">
+          <input id="stellar-contract-input" class="sidebar-search" type="text" placeholder="C… contract id">
+          <input id="stellar-wasm-input" class="sidebar-search" type="text" placeholder="wasm hash (hex, optional)">
+          <button id="stellar-contract-btn" class="btn btn-primary btn-sm" type="button">Inspect contract</button>
+        </div>
+        <div id="stellar-contract-output"></div>
+
+        <div class="repo-toolbar">
+          <input id="stellar-ledger-input" class="sidebar-search" type="text" placeholder="base64 LedgerKey">
+          <button id="stellar-ledger-btn" class="btn btn-primary btn-sm" type="button">Look up ledger entry</button>
+        </div>
+        <div id="stellar-ledger-output"></div>
+      </section>
+    </div>
+
+    <div id="tab-discussion" class="project-tab" hidden>
+      <p class="field-hint">Discuss this project with your team. Mention a teammate with @username to notify them.</p>
+      <div id="comment-list" class="project-list">
+        <p class="sidebar-empty">Loading discussion...</p>
+      </div>
+      <div class="chat-composer" style="margin-top: 12px;">
+        <textarea id="comment-input" rows="3" placeholder="Add a comment... @username to mention a teammate"></textarea>
+        <div class="composer-actions">
+          <button id="comment-send" class="btn btn-primary" type="button">Comment</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/stellar_tools.js') }}"></script>
+<script src="{{ url_for('static', filename='js/project.js') }}"></script>
+{% endblock %}
