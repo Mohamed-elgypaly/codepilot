@@ -1,4 +1,4 @@
-// AI Code Assistant — multi-file project tree in the chat sidebar.
+// CodePilot — multi-file project tree in the chat sidebar.
 // Renders the user's workspaces → projects → files, opens a file with a
 // lightweight syntax highlighter, and offers an "Ask about this file" action.
 

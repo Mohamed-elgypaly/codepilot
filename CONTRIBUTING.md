@@ -1,4 +1,4 @@
-# Contributing to AI Code Assistant
+# Contributing to CodePilot
 
 Thanks for your interest in contributing! This project is built incrementally
 across phases and is tracked as GitHub issues and milestones. This guide
@@ -31,7 +31,7 @@ match the repository's conventions.
 
 ## Project overview
 
-AI Code Assistant is a production-grade AI coding assistant web application
+CodePilot is a production-grade AI coding assistant web application
 built with Flask 3, PostgreSQL 16, Docker, and vanilla JavaScript. It provides:
 
 - **Authentication & user management** — registration, login, password hashing.
@@ -60,8 +60,8 @@ See [README.md](./README.md) for the full feature documentation.
 
 ```bash
 # 1. Clone and enter the project
-git clone https://github.com/Ayinkx/ai-code-assistant.git
-cd ai-code-assistant
+git clone https://github.com/Primex-tech-labs/codepilot.git
+cd codepilot
 
 # 2. Create and activate a virtual environment
 python -m venv .venv

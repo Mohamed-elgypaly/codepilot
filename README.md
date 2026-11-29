@@ -1,8 +1,12 @@
-# AI Code Assistant
+# CodePilot
 
-A developer-focused AI code intelligence platform with GitHub integration,
-workspace-aware analysis, plugin extensibility, and Stellar/Soroban-aware
-developer tooling. This project is built incrementally across phases:
+[![CI](https://github.com/Primex-tech-labs/codepilot/actions/workflows/ci.yml/badge.svg)](https://github.com/Primex-tech-labs/codepilot/actions/workflows/ci.yml)
+[![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
+CodePilot is a modern, developer-first AI code intelligence platform: GitHub-aware
+repository analysis, workspace-scoped project understanding, AI code review,
+extensible plugins, and read-only Stellar/Soroban tooling. It is built incrementally across phases:
 
 - **Phase 1** — Application Foundation: Flask application factory,
   PostgreSQL-backed models, Dockerized deployment, CI pipelines, and a test
@@ -423,8 +427,8 @@ Extensions** milestone.
 
 ```bash
 # 1. Clone and enter the project
-git clone https://github.com/your-org/ai-code-assistant.git
-cd ai-code-assistant
+git clone https://github.com/Primex-tech-labs/codepilot.git
+cd codepilot
 
 # 2. Create and activate a virtual environment
 python -m venv .venv

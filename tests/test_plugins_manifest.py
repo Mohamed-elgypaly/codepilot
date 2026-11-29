@@ -48,7 +48,7 @@ class TestPluginManifest:
             "name": "Stellar Developer Tools",
             "version": "1.0.0",
             "description": "Stellar/Soroban analysis",
-            "author": "AI Code Assistant Team",
+            "author": "CodePilot Team",
             "entry_point": "plugins.stellar_tools.plugin:StellarPlugin",
             "compatibility": ">=0.8.0",
             "capabilities": ["PROJECT_READ", "STELLAR_READ", "AI_ACCESS"],

@@ -1,4 +1,4 @@
-// AI Code Assistant — GitHub repository browser
+// CodePilot — GitHub repository browser
 // Loads and filters the connected user's repositories.
 
 (function () {

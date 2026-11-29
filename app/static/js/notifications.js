@@ -1,4 +1,4 @@
-// AI Code Assistant — notifications inbox
+// CodePilot — notifications inbox
 // List, mark-read, mark-all-read, and preferences for the current user.
 
 (function () {

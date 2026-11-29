@@ -1,4 +1,4 @@
-// AI Code Assistant — project explorer
+// CodePilot — project explorer
 // Lazy file tree, file viewer, project search, bounded AI chat (SSE), project
 // analyses, and the health dashboard.
 

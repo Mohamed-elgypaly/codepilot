@@ -1,4 +1,4 @@
-// AI Code Assistant — GitHub integration shared helpers
+// CodePilot — GitHub integration shared helpers
 // Reused by all GitHub pages: CSRF-aware API client, escaping, and rendering.
 
 (function () {

@@ -1,4 +1,4 @@
-// AI Code Assistant — workspaces list page
+// CodePilot — workspaces list page
 // Creates new workspaces from the modal form.
 
 (function () {

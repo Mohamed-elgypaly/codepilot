@@ -67,7 +67,7 @@ class Config:
     PERMANENT_SESSION_LIFETIME = int(os.getenv("SESSION_LIFETIME", 60 * 60 * 12))
 
     # App branding / feature toggles.
-    APP_NAME = os.getenv("APP_NAME", "AI Code Assistant")
+    APP_NAME = os.getenv("APP_NAME", "CodePilot")
     SESSION_COOKIE_SECURE = False
 
     # Maximum size of an uploaded file in bytes (configured for future phases).

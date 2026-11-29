@@ -1,4 +1,4 @@
-// AI Code Assistant — invitation landing page
+// CodePilot — invitation landing page
 // Accept or decline a workspace invitation through the token endpoint.
 
 (function () {

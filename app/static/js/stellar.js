@@ -1,4 +1,4 @@
-// AI Code Assistant — read-only Stellar/Soroban developer tools page.
+// CodePilot — read-only Stellar/Soroban developer tools page.
 // Network status/selection, account inspection, contract inspection, and
 // ledger-entry lookup. All requests are read-only and bound to the configured
 // Stellar network. Presentation helpers live in stellar_tools.js.

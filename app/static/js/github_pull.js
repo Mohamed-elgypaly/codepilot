@@ -1,4 +1,4 @@
-// AI Code Assistant — GitHub pull request detail page with AI review
+// CodePilot — GitHub pull request detail page with AI review
 (function () {
   "use strict";
 

@@ -1,5 +1,5 @@
 # ---------------------------------------------------------------------------
-# AI Code Assistant — production image
+# CodePilot — production image
 # Multi-stage build: dependencies are installed in a cacheable layer and the
 # runtime image ships only what is needed to run the application.
 # ---------------------------------------------------------------------------

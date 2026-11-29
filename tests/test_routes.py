@@ -21,7 +21,7 @@ class TestPublicRoutes:
     def test_index_renders(self, client):
         response = client.get("/")
         assert response.status_code == 200
-        assert b"AI Code Assistant" in response.data
+        assert b"CodePilot" in response.data
 
     def test_health_endpoint(self, client):
         response = client.get("/health")

@@ -1,4 +1,4 @@
-// AI Code Assistant — chat UI
+// CodePilot — chat UI
 // Conversation list, SSE streaming of assistant replies, client-side
 // markdown rendering, and conversation management (rename/pin/delete/export).
 

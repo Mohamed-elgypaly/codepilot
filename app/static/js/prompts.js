@@ -1,4 +1,4 @@
-// AI Code Assistant — prompt library UI
+// CodePilot — prompt library UI
 // Loads, filters, searches, saves, and deletes prompt templates.
 
 (function () {

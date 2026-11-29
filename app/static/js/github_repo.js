@@ -1,4 +1,4 @@
-// AI Code Assistant — GitHub repository detail
+// CodePilot — GitHub repository detail
 // Tabs: files (tree browser), commits, issues, pull requests, AI analysis.
 
 (function () {

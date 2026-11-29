@@ -1,4 +1,4 @@
-// AI Code Assistant — workspace team page
+// CodePilot — workspace team page
 // Member management (owner), invitations (owner), collaboration settings
 // (owner), ownership transfer (owner), and self-leave (members).
 

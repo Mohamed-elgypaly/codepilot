@@ -70,6 +70,6 @@ jobs:
         with:
           context: .
           push: false
-          tags: ai-code-assistant:ci
+          tags: codepilot:ci
           cache-from: type=gha
           cache-to: type=gha,mode=max

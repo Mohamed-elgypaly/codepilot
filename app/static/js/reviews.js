@@ -1,4 +1,4 @@
-// AI Code Assistant — Reviews: history, detail, project reviews, and config.
+// CodePilot — Reviews: history, detail, project reviews, and config.
 (function () {
   "use strict";
 

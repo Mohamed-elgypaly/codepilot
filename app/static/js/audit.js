@@ -1,4 +1,4 @@
-// AI Code Assistant — workspace audit log (owner only)
+// CodePilot — workspace audit log (owner only)
 // Filters and paginates the security-relevant audit subset.
 
 (function () {

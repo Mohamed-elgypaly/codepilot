@@ -1,4 +1,4 @@
-// AI Code Assistant — LLM provider API key settings scaffold.
+// CodePilot — LLM provider API key settings scaffold.
 // Lists redacted keys and adds/deletes them; never renders the secret value.
 
 (function () {

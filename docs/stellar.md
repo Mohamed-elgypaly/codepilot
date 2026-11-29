@@ -1,6 +1,6 @@
 # Stellar / Soroban Developer Tooling
 
-The AI Code Assistant includes Stellar/Soroban developer tooling: safe network
+The CodePilot includes Stellar/Soroban developer tooling: safe network
 configuration, a read-only Horizon service, a read-only **Stellar RPC**
 (Soroban RPC) client, heuristic project detection, contract/account
 inspection, and Stellar-aware AI analysis.

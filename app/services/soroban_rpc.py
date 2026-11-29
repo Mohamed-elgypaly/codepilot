@@ -401,7 +401,7 @@ class SorobanRpcClient:
                 headers={
                     "Accept": "application/json",
                     "Content-Type": "application/json",
-                    "User-Agent": "ai-code-assistant",
+                    "User-Agent": "codepilot",
                 },
             )
         except requests.RequestException as exc:

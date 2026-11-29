@@ -1,4 +1,4 @@
-// AI Code Assistant — client-side helpers
+// CodePilot — client-side helpers
 // Phase 1: minimal, progressive enhancement. Future phases add the editor,
 // chat UI, and real-time features here.
 

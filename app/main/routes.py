@@ -16,4 +16,4 @@ def health():
     """Lightweight health-check endpoint used by Docker and CI."""
     from flask import jsonify
 
-    return jsonify({"status": "ok", "service": "ai-code-assistant"})
+    return jsonify({"status": "ok", "service": "codepilot"})

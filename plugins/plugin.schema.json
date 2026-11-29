@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "AI Code Assistant Plugin Manifest",
+  "title": "CodePilot Plugin Manifest",
   "description": "Schema for plugin manifest.json files",
   "type": "object",
   "required": [
@@ -51,7 +51,7 @@
     },
     "compatibility": {
       "type": "string",
-      "description": "Optional PEP 440 specifier of supported AI Code Assistant versions (e.g. '>=0.8.0'). Omit or leave empty for any version; an incompatible range is refused at install."
+      "description": "Optional PEP 440 specifier of supported CodePilot versions (e.g. '>=0.8.0'). Omit or leave empty for any version; an incompatible range is refused at install."
     },
     "capabilities": {
       "type": "array",

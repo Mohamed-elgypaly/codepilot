@@ -813,7 +813,7 @@ class StellarService:
                 timeout=self._timeout,
                 stream=True,
                 allow_redirects=False,
-                headers={"Accept": "application/json", "User-Agent": "ai-code-assistant"},
+                headers={"Accept": "application/json", "User-Agent": "codepilot"},
             )
         except requests.RequestException as exc:
             raise NetworkError(f"Stellar network request failed: {exc}") from exc

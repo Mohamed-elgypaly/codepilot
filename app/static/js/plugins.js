@@ -1,4 +1,4 @@
-// AI Code Assistant — plugin management page
+// CodePilot — plugin management page
 // Workspace-scoped plugin list, install, enable/disable, and explicit
 // capability grants. The backend is authoritative for authorization.
 

@@ -60,7 +60,7 @@ def app_version() -> str:
         from importlib.metadata import PackageNotFoundError
         from importlib.metadata import version as _version
 
-        return _version("ai-code-assistant")
+        return _version("codepilot")
     except (PackageNotFoundError, Exception):
         pass
     return _pyproject_version() or _FALLBACK_APP_VERSION

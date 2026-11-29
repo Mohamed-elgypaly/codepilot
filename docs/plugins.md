@@ -1,6 +1,6 @@
 # Plugin System
 
-The AI Code Assistant ships an extensible plugin architecture so that Stellar,
+The CodePilot ships an extensible plugin architecture so that Stellar,
 Soroban, GitHub, AI-provider, and developer-tooling features can be added
 without modifying the core application.
 
@@ -33,7 +33,7 @@ JSON Schema is at [`plugins/plugin.schema.json`](../plugins/plugin.schema.json).
   "name": "Stellar Developer Tools",
   "version": "0.1.0",
   "description": "Soroban / Stellar analysis helpers.",
-  "author": "AI Code Assistant Team",
+  "author": "CodePilot Team",
   "entry_point": "plugins.stellar_tools.plugin:StellarPlugin",
   "compatibility": ">=0.8.0",
   "capabilities": ["PROJECT_READ", "STELLAR_READ", "AI_ACCESS"],

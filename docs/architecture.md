@@ -1,11 +1,11 @@
 # Architecture
 
-This document describes the high-level architecture of the AI Code Assistant,
+This document describes the high-level architecture of the CodePilot,
 with a focus on how the Stellar/Soroban developer tooling fits in.
 
 ## Overview
 
-The AI Code Assistant is a developer-focused AI code intelligence platform. It
+The CodePilot is a developer-focused AI code intelligence platform. It
 is a Flask application (application-factory pattern) with PostgreSQL
 persistence, a vanilla-JS/CSS frontend, and a service layer that keeps the
 application logic separate from the web layer.

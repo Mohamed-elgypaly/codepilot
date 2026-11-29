@@ -1,4 +1,4 @@
-// AI Code Assistant — GitHub issue detail page with AI analysis
+// CodePilot — GitHub issue detail page with AI analysis
 (function () {
   "use strict";
 

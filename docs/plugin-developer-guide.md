@@ -1,6 +1,6 @@
 # Plugin developer guide
 
-A step-by-step guide to shipping a plugin for the AI Code Assistant. It assumes
+A step-by-step guide to shipping a plugin for the CodePilot. It assumes
 no prior knowledge of the plugin system; reading
 [`plugins.md`](plugins.md) afterwards gives the full architecture (manifest
 validation, capabilities, the event dispatcher, audit, and error reporting).

@@ -1,4 +1,4 @@
-// AI Code Assistant — GitHub issue list page
+// CodePilot — GitHub issue list page
 (function () {
   "use strict";
 

@@ -1,4 +1,4 @@
-// AI Code Assistant — workspace detail page
+// CodePilot — workspace detail page
 // Project import (archive upload + GitHub), workspace rename/delete, and
 // project deletion.
 

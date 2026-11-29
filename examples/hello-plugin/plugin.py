@@ -1,4 +1,4 @@
-"""Minimal example plugin for the AI Code Assistant plugin system.
+"""Minimal example plugin for the CodePilot plugin system.
 
 This is the runnable companion to ``examples/hello-plugin/manifest.json`` and
 the guide in :doc:`docs/plugins`. It shows the smallest correct plugin:
