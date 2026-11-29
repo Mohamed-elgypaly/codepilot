@@ -63,6 +63,7 @@ from app.models.activity_event import (
     EVENT_MEMBER_REMOVED,
     EVENT_PROJECT_IMPORTED,
     EVENT_ROLE_CHANGED,
+    EVENT_SECURITY_SCAN_RUN,
 )
 from app.models.project import (
     SOURCE_ARCHIVE,
@@ -429,6 +430,49 @@ def _record_import_side_effects(workspace: Workspace, project: Project, source: 
         target=project,
         metadata={"source": source, "file_count": project.file_count},
     )
+    if current_app.config.get("MALWARE_SCAN_ENABLED", True):
+        scan = scan_project(
+            project.files.all(),
+            max_files=current_app.config.get("MALWARE_SCAN_MAX_FILES", 500),
+            max_chars=current_app.config.get("MALWARE_SCAN_MAX_CHARS", 200_000),
+            max_findings=current_app.config.get("MALWARE_SCAN_MAX_FINDINGS", 100),
+        )
+        finding_count = len(scan["findings"])
+        record_activity(
+            workspace.id,
+            EVENT_SECURITY_SCAN_RUN,
+            actor=user,
+            target=project,
+            metadata={
+                "engine": scan["engine"],
+                "risk_level": scan["risk_level"],
+                "findings": finding_count,
+                "files_scanned": scan["files_scanned"],
+            },
+        )
+        emit_event(
+            "security.scan.completed",
+            data={
+                "project_id": project.id,
+                "risk_level": scan["risk_level"],
+                "findings": finding_count,
+            },
+            workspace_id=workspace.id,
+            user_id=user.id,
+        )
+        if scan["risk_level"] in {"critical", "high"}:
+            notify(
+                user,
+                "security_alert",
+                actor=user,
+                workspace=workspace,
+                project=project,
+                payload={
+                    "title": f"{scan['risk_level'].title()} risk in {project.name}",
+                    "summary": f"CodePilot Shield found {finding_count} finding(s).",
+                },
+                link=f"/workspaces/{workspace.id}/projects/{project.id}?tab=security",
+            )
     db.session.commit()
     emit_event(
         "project.created",
