@@ -34,6 +34,7 @@
       <button class="repo-tab" data-tab="search" type="button">Search</button>
       <button class="repo-tab" data-tab="chat" type="button">AI Chat</button>
       <button class="repo-tab" data-tab="analysis" type="button">Analysis</button>
+      <button class="repo-tab" data-tab="security" type="button">Shield</button>
       <button class="repo-tab" data-tab="stats" type="button">Stats</button>
       <button class="repo-tab" data-tab="stellar" type="button">Stellar</button>
       <button class="repo-tab" data-tab="discussion" type="button">Discussion</button>
@@ -92,6 +93,16 @@
       </div>
       <div id="analysis-output" class="analysis-output">
         <p class="sidebar-empty">Choose an analysis to inspect the project.</p>
+      </div>
+    </div>
+
+    <div id="tab-security" class="project-tab" hidden>
+      <div class="repo-toolbar">
+        <button id="security-scan-run" class="btn btn-primary btn-sm" type="button">Run security scan</button>
+        <span id="security-scan-summary" class="repo-meta"></span>
+      </div>
+      <div id="security-output" class="analysis-output">
+        <p class="sidebar-empty">Loading security scan…</p>
       </div>
     </div>
 
