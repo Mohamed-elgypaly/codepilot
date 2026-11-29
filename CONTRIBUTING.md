@@ -60,7 +60,7 @@ See [README.md](./README.md) for the full feature documentation.
 
 ```bash
 # 1. Clone and enter the project
-git clone https://github.com/Primex-hub/codepilot.git
+git clone https://github.com/Primex-tech-labs/codepilot.git
 cd codepilot
 
 # 2. Create and activate a virtual environment
