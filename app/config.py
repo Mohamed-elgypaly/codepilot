@@ -122,6 +122,12 @@ class Config:
     # test config for deterministic assertions.
     IMPORT_JOBS_ASYNC = os.getenv("IMPORT_JOBS_ASYNC", "1") == "1"
 
+    # CodePilot Shield: bounded, read-only malware signature/heuristic scanning.
+    MALWARE_SCAN_ENABLED = os.getenv("MALWARE_SCAN_ENABLED", "1") == "1"
+    MALWARE_SCAN_MAX_FILES = int(os.getenv("MALWARE_SCAN_MAX_FILES", "500"))
+    MALWARE_SCAN_MAX_CHARS = int(os.getenv("MALWARE_SCAN_MAX_CHARS", "200000"))
+    MALWARE_SCAN_MAX_FINDINGS = int(os.getenv("MALWARE_SCAN_MAX_FINDINGS", "100"))
+
     # AI reviews (Phase 6): caps that keep reviews bounded and predictable.
     # A review never sends more than REVIEW_MAX_CONTEXT_CHARS of repository text
     # to the model, and never analyzes more than REVIEW_MAX_FILES changed files.
