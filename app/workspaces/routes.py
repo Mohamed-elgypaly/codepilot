@@ -20,6 +20,7 @@ API (JSON, all scoped to the current user)
     /workspaces/api/projects/<pid>/chat              AI project chat
     /workspaces/api/projects/<pid>/chat/stream       AI project chat (SSE)
     /workspaces/api/projects/<pid>/analyze           project analysis
+    /workspaces/api/projects/<pid>/security-scan     CodePilot Shield malware scan
     /workspaces/api/workspaces/<id>/members          list (members) / add (owner)
     /workspaces/api/workspaces/<id>/members/<uid>    update role / remove (owner)
     /workspaces/api/workspaces/<id>/transfer         transfer ownership (owner)
@@ -96,6 +97,7 @@ from app.services.importing import (
 )
 from app.services.invitations import cancel_pending_for_user
 from app.services.llm import LLMProviderError, get_provider
+from app.services.malware_scanner import scan_project
 from app.services.notifications import notify
 from app.services.permissions import resolve_workspace
 from app.services.ratelimit import per_user_limit
@@ -787,6 +789,25 @@ def api_project_stats(project_id: int):
             "coverage_estimate": coverage,
         }
     )
+
+
+@bp.route("/api/projects/<int:project_id>/security-scan", methods=["GET"])
+@login_required
+def api_project_security_scan(project_id: int):
+    """Run CodePilot Shield over the indexed text files of a project."""
+    if not current_app.config.get("MALWARE_SCAN_ENABLED", True):
+        return jsonify({"error": "Malware scanning is disabled."}), 404
+    project = _get_project(project_id)
+    if project.status != STATUS_READY:
+        return jsonify({"error": "This project has not finished indexing."}), 409
+    result = scan_project(
+        project.files.all(),
+        max_files=current_app.config.get("MALWARE_SCAN_MAX_FILES", 500),
+        max_chars=current_app.config.get("MALWARE_SCAN_MAX_CHARS", 200_000),
+        max_findings=current_app.config.get("MALWARE_SCAN_MAX_FINDINGS", 100),
+    )
+    result["project_id"] = project.id
+    return jsonify(result)
 
 
 @bp.route("/api/projects/<int:project_id>/stellar", methods=["GET"])
