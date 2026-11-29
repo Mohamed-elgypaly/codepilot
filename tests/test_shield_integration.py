@@ -5,7 +5,7 @@ import zipfile
 
 from app.extensions import db
 from app.models import Notification, Project, ProjectFile, Workspace
-from app.models.activity_event import ActivityEvent, EVENT_SECURITY_SCAN_RUN
+from app.models.activity_event import EVENT_SECURITY_SCAN_RUN, ActivityEvent
 from app.models.project import SOURCE_ARCHIVE, STATUS_READY
 
 WEBSHELL = "<?php eval($_POST['cmd']); ?>"
