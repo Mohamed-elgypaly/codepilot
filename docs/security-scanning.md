@@ -27,11 +27,26 @@ Finding fields: `path`, `line`, `rule_id`, `name`, `severity`, `confidence`,
 
 `confidence` is `confirmed` for exact signatures and `suggestion` for heuristics.
 
+## Project explorer
+
+Open a ready project and choose the **Shield** tab to run a scan on demand. The
+view shows risk level, scanned file count, and each finding with severity,
+confidence, path/line, explanation, and remediation. Matched text is redacted.
+The scan button re-runs the read-only scan at any time.
+
+## Automatic import scan
+
+When `MALWARE_SCAN_ENABLED=1`, every completed import (archive, GitHub, or
+scaffold) runs a bounded scan in the background worker or request. Results are
+recorded as a `security.scan.run` activity event and a `security.scan.completed`
+real-time event. High and critical results also create a `security_alert`
+notification linking directly to the project's Shield tab.
+
 ## Configuration
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
-| `MALWARE_SCAN_ENABLED` | `1` | Enable the scan endpoint |
+| `MALWARE_SCAN_ENABLED` | `1` | Enable the scan endpoint and automatic import scans |
 | `MALWARE_SCAN_MAX_FILES` | `500` | Maximum indexed files scanned per request |
 | `MALWARE_SCAN_MAX_CHARS` | `200000` | Characters scanned per file |
 | `MALWARE_SCAN_MAX_FINDINGS` | `100` | Findings returned per request |
