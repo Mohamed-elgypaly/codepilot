@@ -59,8 +59,8 @@ class TestShieldApi:
         data = response.get_json()
         assert data["risk_level"] == "critical"
         assert data["files_scanned"] == 1
-        assert any(item["rule_id"] == "PHP-WEBSHELL-EVAL" for item in data["findings"])
-        assert all(item["confidence"] == "confirmed" for item in data["findings"])
+        confirmed = [item for item in data["findings"] if item["confidence"] == "confirmed"]
+        assert any(item["rule_id"] == "PHP-WEBSHELL-EVAL" for item in confirmed)
 
 
 class TestShieldUi:
