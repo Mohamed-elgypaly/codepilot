@@ -31,6 +31,7 @@ EVENT_INVITATION_CANCELLED = "invitation.cancelled"
 EVENT_PROJECT_IMPORTED = "project.imported"
 EVENT_PROJECT_DELETED = "project.deleted"
 EVENT_AI_ANALYSIS_RUN = "ai.analysis.run"
+EVENT_SECURITY_SCAN_RUN = "security.scan.run"
 EVENT_COMMENT_ADDED = "comment.added"
 EVENT_SETTINGS_CHANGED = "settings.changed"
 EVENT_PLUGIN_CAPABILITY_GRANTED = "plugin.capability.granted"
@@ -75,6 +76,7 @@ EVENT_LABELS = {
     EVENT_PROJECT_IMPORTED: "imported a project",
     EVENT_PROJECT_DELETED: "deleted a project",
     EVENT_AI_ANALYSIS_RUN: "ran an AI analysis",
+    EVENT_SECURITY_SCAN_RUN: "ran a security scan",
     EVENT_COMMENT_ADDED: "commented on a project",
     EVENT_SETTINGS_CHANGED: "changed workspace settings",
     EVENT_PLUGIN_CAPABILITY_GRANTED: "granted a plugin capability",
