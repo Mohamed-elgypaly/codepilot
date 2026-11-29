@@ -139,13 +139,14 @@
     document.querySelectorAll("#project-tabs .repo-tab").forEach(function (tab) {
       tab.classList.toggle("active", tab.dataset.tab === name);
     });
-    ["files", "search", "chat", "analysis", "stats", "stellar", "discussion"].forEach(function (key) {
+    ["files", "search", "chat", "analysis", "security", "stats", "stellar", "discussion"].forEach(function (key) {
       document.getElementById("tab-" + key).hidden = key !== name;
     });
     if (name === "chat") {
       if (!chatLoaded) loadChatHistory();
       loadReviewSummary();
     }
+    if (name === "security") loadSecurityScan();
     if (name === "stats") loadStats();
     if (name === "stellar") loadStellar();
     if (name === "discussion") loadComments();
@@ -524,6 +525,60 @@
         output.innerHTML = html;
       })
       .catch(function (error) {
+        output.innerHTML = '<p class="sidebar-empty">' + escapeHtml(error.message) + "</p>";
+      });
+  }
+
+  // --------------------------------------------------------------- security
+
+  function loadSecurityScan() {
+    var output = document.getElementById("security-output");
+    var summary = document.getElementById("security-scan-summary");
+    output.innerHTML = '<p class="sidebar-empty">Scanning indexed files…</p>';
+    return api("/workspaces/api/projects/" + PROJECT_ID + "/security-scan")
+      .then(function (data) {
+        var html = "";
+        html += '<div class="metric-grid">';
+        html += metric("Risk", data.risk_level);
+        html += metric("Files scanned", data.files_scanned);
+        html += metric("Findings", data.findings.length);
+        html += metric("Engine", data.engine);
+        html += "</div>";
+
+        summary.textContent = data.risk_level === "clean"
+          ? "No matching signatures or heuristics."
+          : data.findings.length + " finding(s) · " + data.risk_level + " risk";
+
+        if (data.truncated || data.findings_truncated) {
+          html += '<p class="field-hint">Scan limits were reached; results are bounded.</p>';
+        }
+        if (!data.findings.length) {
+          html += '<p class="sidebar-empty">No suspicious patterns found in the indexed text.</p>';
+        } else {
+          html += '<h3 class="metric-title">Findings</h3><div class="finding-list">';
+          data.findings.forEach(function (item) {
+            var confidenceClass = item.confidence === "confirmed" ? "tag-confirmed" : "tag-suggestion";
+            html += '<div class="finding-row">';
+            html += '<div class="finding-heading"><strong>' +
+              escapeHtml(String(item.severity || "").toUpperCase()) + "</strong> ";
+            html += '<span class="tag ' + confidenceClass + '">' +
+              escapeHtml(item.confidence) + "</span> " + escapeHtml(item.name) + "</div>";
+            html += '<div class="field-hint"><code>' + escapeHtml(item.path) + ":" +
+              escapeHtml(item.line) + "</code> · " + escapeHtml(item.rule_id) + "</div>";
+            html += "<p>" + escapeHtml(item.description) + "</p>";
+            html += '<p class="field-hint">' + escapeHtml(item.recommendation) + "</p>";
+            if (item.excerpt) {
+              html += '<pre class="analysis-text">' + escapeHtml(item.excerpt) + "</pre>";
+            }
+            html += "</div>";
+          });
+          html += "</div>";
+        }
+        output.innerHTML = html;
+        return data;
+      })
+      .catch(function (error) {
+        summary.textContent = "";
         output.innerHTML = '<p class="sidebar-empty">' + escapeHtml(error.message) + "</p>";
       });
   }
@@ -974,7 +1029,13 @@
       });
     });
 
+    var requestedTab = new URLSearchParams(window.location.search).get("tab");
+    if (requestedTab && document.querySelector('#project-tabs .repo-tab[data-tab="' + requestedTab + '"]')) {
+      switchTab(requestedTab);
+    }
+
     document.getElementById("search-run").addEventListener("click", runSearch);
+    document.getElementById("security-scan-run").addEventListener("click", loadSecurityScan);
     document.getElementById("search-query").addEventListener("keydown", function (event) {
       if (event.key === "Enter") runSearch();
     });
