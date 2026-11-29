@@ -1,7 +1,7 @@
 [project]
-name = "ai-code-assistant"
-version = "0.1.0"
-description = "A production-grade AI coding assistant built with Flask, PostgreSQL, Docker, and vanilla JS."
+name = "codepilot"
+version = "0.2.0"
+description = "CodePilot - modern AI code intelligence with GitHub, workspace, and Stellar/Soroban tooling."
 readme = "README.md"
 requires-python = ">=3.12"
 license = { file = "LICENSE" }
