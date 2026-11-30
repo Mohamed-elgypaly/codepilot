@@ -24,13 +24,15 @@
 - `README.md`: documents Phases 1-7 as completed and Phase 8 as in progress.
 - `CONTRIBUTING.md`: documents setup, tests, lint/format commands, issue/PR conventions, Stellar/Soroban rules, and plugin contribution rules.
 - CI workflow: lint, format, pytest with coverage, and Docker image build.
-- Recent CI history: run `46312513208` completed with `success` at 2026-11-29T21:30:28Z; the 10 most recent runs were reviewed.
-- Recent commits: implementation work plus repository-reference cleanup; latest commit `f63034c`.
-- Issue inventory: phase implementation issues for Phases 1-5 remained open even though the README marks those phases complete.
+- Recent CI history: runs `46410571288` and `46410559232` completed with `success` on 2026-11-30 after this document was added; earlier run `46312513208` also succeeded.
+- Recent commits: Drips Wave documentation plus implementation work and repository-reference cleanup; latest commit `e92287a`.
+- Original issue inventory: phase implementation issues for Phases 1-5 remained open even though the README marks those phases complete.
 
 ## Maintenance actions completed
 
-- Closed issues `#1` through `#37` as completed, because their corresponding Phases 1-5 are documented as implemented in `README.md` and validated by the CI workflow.
+- Closed issues `#1` through `#37` as completed, with evidence comments linking to the README, CI workflow, and successful run `46312513208`.
+- Closed milestones 1-5 after their implementation issues were resolved, then reopened them for verification follow-up work.
+- Created issues `#42` through `#46`, one per Phase 1-5 milestone, each with concrete evidence from README, CONTRIBUTING, `.env.example`, and CI, plus focused test or verification scope.
 - Kept issues `#38` through `#41` open as active Phase 8 design/security follow-ups.
 - Attached issues `#38` through `#41` to the **Phase 8 - Plugins & Extensions** milestone so remaining work is explicitly tracked.
 - Added this file as the repository's Drips Wave maintenance evidence.
@@ -38,5 +40,6 @@
 ## Before submitting
 
 - Link this file in the Drips Wave application.
+- Resolve `#42` through `#46` or keep their evidence and status current so Phase 1-5 milestones show active verification rather than stale silence.
 - Keep `#38` through `#41` updated with design decisions, tests, and documentation as they are resolved.
 - Add a short maintenance log entry when substantial changes land so reviewers can see ongoing stewardship.
