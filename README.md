@@ -4,6 +4,8 @@
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
+> [Drips Wave submission readiness](./DRIPS_WAVE.md)
+
 CodePilot is a modern, developer-first AI code intelligence platform: GitHub-aware
 repository analysis, workspace-scoped project understanding, AI code review,
 extensible plugins, and read-only Stellar/Soroban tooling. It is built incrementally across phases:
