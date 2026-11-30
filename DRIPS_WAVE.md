@@ -31,15 +31,15 @@
 ## Maintenance actions completed
 
 - Closed issues `#1` through `#37` as completed, with evidence comments linking to the README, CI workflow, and successful run `46312513208`.
-- Closed milestones 1-5 after their implementation issues were resolved, then reopened them for verification follow-up work.
-- Created issues `#42` through `#46`, one per Phase 1-5 milestone, each with concrete evidence from README, CONTRIBUTING, `.env.example`, and CI, plus focused test or verification scope.
+- Closed or confirmed closed milestones 1-7 after their implementation work was delivered, then reopened all of them for verification follow-up work.
+- Created issues `#42` through `#48`, one per Phase 1-7 milestone, each with concrete evidence from README, CONTRIBUTING, `.env.example`, and CI, plus focused test or verification scope.
 - Kept issues `#38` through `#41` open as active Phase 8 design/security follow-ups.
-- Attached issues `#38` through `#41` to the **Phase 8 - Plugins & Extensions** milestone so remaining work is explicitly tracked.
+- Attached issues `#38` through `#41` to the **Phase 8 - Plugins & Extensions** milestone and labelled them `phase-8` so every Phase 1-8 milestone has tracked work.
 - Added this file as the repository's Drips Wave maintenance evidence.
 
 ## Before submitting
 
 - Link this file in the Drips Wave application.
-- Resolve `#42` through `#46` or keep their evidence and status current so Phase 1-5 milestones show active verification rather than stale silence.
+- Resolve `#42` through `#48` or keep their evidence and status current so Phase 1-7 milestones show active verification rather than stale silence.
 - Keep `#38` through `#41` updated with design decisions, tests, and documentation as they are resolved.
 - Add a short maintenance log entry when substantial changes land so reviewers can see ongoing stewardship.
