@@ -1,10 +1,20 @@
+<!--
+Keep PRs focused: one issue per PR. Use a Conventional Commit style title.
+-->
+
 ## Summary
 
 <!-- One or two sentences describing the change and the problem it solves. -->
 
-## Linked issue
+Closes #
 
-Closes #<!-- issue number -->
+## Type of change
+
+- [ ] Bug fix
+- [ ] New feature
+- [ ] Refactor / internal
+- [ ] Documentation
+- [ ] Tests / tooling
 
 ## Changes
 
@@ -17,6 +27,11 @@ Closes #<!-- issue number -->
 - [ ] `black --check .` passes
 - [ ] Added/updated tests for the change
 - [ ] Docs updated if user-visible
+
+## Changelog
+
+- [ ] Added a `CHANGELOG.md` entry under `[Unreleased]` (required for user-visible
+      or behavior changes; N/A otherwise)
 
 ## Notes for reviewers
 

@@ -1,0 +1,24 @@
+# Default owners for everything in the repository.
+* @Primex-Tech
+
+# Flask application (blueprints, models, services).
+/app/ @Primex-Tech
+
+# Tests and fixtures.
+/tests/ @Primex-Tech
+
+# Database migrations and operational scripts.
+/migrations/ @Primex-Tech
+/scripts/ @Primex-Tech
+
+# Plugins and examples.
+/plugins/ @Primex-Tech
+/examples/ @Primex-Tech
+
+# Docs, CI, and process files.
+/docs/ @Primex-Tech
+/.github/ @Primex-Tech
+README.md @Primex-Tech
+ROADMAP.md @Primex-Tech
+CHANGELOG.md @Primex-Tech
+DRIPS_WAVE.md @Primex-Tech
