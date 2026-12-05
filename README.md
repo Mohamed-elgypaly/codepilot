@@ -6,6 +6,13 @@
 
 > [Drips Wave submission readiness](./DRIPS_WAVE.md)
 
+> **Wave contributors:** pick a `good first issue` like
+> [#42](https://github.com/Primex-tech-labs/codepilot/issues/42) (clean-database
+> startup check) or
+> [#44](https://github.com/Primex-tech-labs/codepilot/issues/44) (offline
+> mock-provider smoke test); the full, labeled plan is in
+> [`DRIPS_WAVE.md`](./DRIPS_WAVE.md).
+
 CodePilot is a modern, developer-first AI code intelligence platform: GitHub-aware
 repository analysis, workspace-scoped project understanding, AI code review,
 extensible plugins, and read-only Stellar/Soroban tooling. It is built incrementally across phases:

@@ -1,1 +1,10 @@
-Single-database configuration for Flask.
+# CodePilot database migrations
+
+Alembic revision chain for the CodePilot Flask application (`app` package).
+
+`tests/test_migrations.py` upgrades a clean database to `head` and downgrades it
+back to `base`, so every revision must round-trip cleanly.
+
+- Upgrade: `flask db upgrade`
+- New revision: `flask db migrate -m "describe change"`
+- Do not edit an applied revision; add a new one instead.
