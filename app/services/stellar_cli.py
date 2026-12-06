@@ -12,6 +12,7 @@ Usage (inside an app context provided by Flask):
     flask stellar ledger <sequence> [--json]
     flask stellar assets [--cursor <cursor>] [--limit <limit>] [--json]
     flask stellar operation <operation-id> [--json]
+    flask detect-stellar <path> [--json]   # offline Stellar/Soroban detection
 
 Everything is read-only and bounded by the same service/RPC client used by the
 web application — commands never sign, simulate, or submit transactions.
@@ -25,6 +26,8 @@ to stderr.
 from __future__ import annotations
 
 import json
+from pathlib import Path
+from types import SimpleNamespace
 
 import click
 from flask import Flask
@@ -33,6 +36,21 @@ from flask import Flask
 EXIT_OK = 0
 EXIT_SERVICE = 2
 EXIT_VALIDATION = 3
+
+#: Bounds for offline project detection over a filesystem path.
+_DETECTION_MAX_FILE_BYTES = 256 * 1024
+_DETECTION_MAX_FILES = 5000
+_DETECTION_SKIP_DIRS = {
+    ".git",
+    "node_modules",
+    "target",
+    "dist",
+    "build",
+    ".next",
+    "venv",
+    ".venv",
+    "__pycache__",
+}
 
 
 def _emit_json(data) -> None:
@@ -64,6 +82,40 @@ def _configure_client(ctx, param, value) -> str | None:
     accepted; raw URLs are rejected here just as they are in configuration.
     """
     return value
+
+
+def _read_detection_files(root: Path) -> list[SimpleNamespace]:
+    """Read a bounded set of UTF-8 text files under ``root`` for detection."""
+    if root.is_file():
+        base = root.parent
+        candidates = [root]
+    else:
+        base = root
+        candidates = []
+        for child in root.rglob("*"):
+            if not child.is_file():
+                continue
+            rel = child.relative_to(root)
+            if any(part in _DETECTION_SKIP_DIRS for part in rel.parts):
+                continue
+            candidates.append(child)
+            if len(candidates) >= _DETECTION_MAX_FILES:
+                break
+
+    files: list[SimpleNamespace] = []
+    for child in candidates:
+        try:
+            if child.stat().st_size > _DETECTION_MAX_FILE_BYTES:
+                continue
+            content = child.read_bytes().decode("utf-8")
+        except (OSError, UnicodeDecodeError):
+            continue
+        try:
+            rel_path = child.relative_to(base).as_posix()
+        except ValueError:
+            rel_path = child.name
+        files.append(SimpleNamespace(path=rel_path, content=content))
+    return files
 
 
 def register_stellar_cli(app: Flask) -> None:
@@ -354,3 +406,30 @@ def register_stellar_cli(app: Flask) -> None:
         click.echo(f"source_account: {result['source_account']}")
         click.echo(f"transaction_hash: {result['transaction_hash']}")
         click.echo(f"ledger: {result['ledger']}")
+
+    @app.cli.command("detect-stellar")
+    @click.argument("path")
+    @click.option("--json", "as_json", is_flag=True, help="Emit machine-readable JSON.")
+    def detect_stellar(path: str, as_json: bool) -> None:
+        """Detect Stellar/Soroban usage in a file or directory (offline)."""
+        from app.services.stellar_detection import detect_stellar_project
+
+        target = Path(path)
+        if not target.exists():
+            _fail(f"path does not exist: {path}", EXIT_VALIDATION, as_json=as_json)
+
+        signals = detect_stellar_project(_read_detection_files(target))
+        data = signals.to_dict()
+        if as_json:
+            _emit_json(data)
+            return
+
+        click.echo(f"confidence: {signals.confidence}")
+        hints = data["network_hints"]
+        click.echo(f"network_hints: {', '.join(hints) if hints else '(none)'}")
+        click.echo("evidence:")
+        if data["evidence"]:
+            for item in data["evidence"]:
+                click.echo(f"  - {item}")
+        else:
+            click.echo("  (none)")
