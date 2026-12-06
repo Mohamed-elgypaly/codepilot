@@ -58,13 +58,12 @@ def test_normalise_accepts_commas_case_and_trailing_dot():
 
 
 def test_resolve_custom_endpoint_rejected_without_allowlist(app):
-    with app.app_context():
-        with pytest.raises(StellarError):
-            resolve_network_config(
-                network="custom",
-                horizon_url="http://192.168.1.50:8000",
-                rpc_url="http://192.168.1.50:8000/rpc",
-            )
+    with app.app_context(), pytest.raises(StellarError):
+        resolve_network_config(
+            network="custom",
+            horizon_url="http://192.168.1.50:8000",
+            rpc_url="http://192.168.1.50:8000/rpc",
+        )
 
 
 def test_resolve_custom_endpoint_allowed_with_config(app):
