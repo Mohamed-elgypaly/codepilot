@@ -471,7 +471,9 @@ class SorobanRpcClient:
         allowed_base = self._config.rpc_url.rstrip("/")
         if not url.startswith(allowed_base + "/") and url != allowed_base:
             raise NetworkError(f"Refusing out-of-base Soroban RPC request: {url}")
-        if not validate_endpoint_url(url, is_public=self._config.is_public):
+        if not validate_endpoint_url(
+            url, is_public=self._config.is_public, allowed_hosts=self._config.allowed_hosts
+        ):
             raise NetworkError(f"Refusing unsafe Soroban RPC endpoint: {url}")
         self._assert_public_host_resolution(url)
 

@@ -96,6 +96,9 @@ class NetworkConfig:
     mode: StellarNetworkMode = StellarNetworkMode.DEVELOPMENT
     is_public: bool = False
     chain_id: str | None = None
+    #: Extra hosts (beyond loopback) explicitly allowed for custom networks via
+    #: ``STELLAR_ALLOWED_ENDPOINT_HOSTS``. Never populated for public networks.
+    allowed_hosts: frozenset[str] = frozenset()
 
     @staticmethod
     def mainnet() -> "NetworkConfig":
@@ -155,6 +158,7 @@ class NetworkConfig:
             "mode": self.mode.value,
             "is_public": self.is_public,
             "chain_id": self.chain_id,
+            "allowed_hosts": sorted(self.allowed_hosts),
         }
 
 
@@ -348,13 +352,48 @@ def _parse_host(url: str) -> tuple[str, str, str] | None:
     return scheme, host, str(parsed.port or "")
 
 
-def validate_endpoint_url(url: str, *, is_public: bool) -> bool:
+def normalise_allowed_hosts(value) -> frozenset[str]:
+    """Normalise an operator host allow-list into a set of safe hosts.
+
+    Accepts a comma/whitespace separated string or an iterable of strings.
+    Entries are lowercased, a trailing DNS-root dot is stripped, and unsafe
+    entries are dropped (fail closed).
+    """
+    if not value:
+        return frozenset()
+    if isinstance(value, str):
+        raw = re.split(r"[,\s]+", value)
+    else:
+        raw = []
+        for item in value:
+            raw.extend(re.split(r"[,\s]+", str(item)))
+    hosts: set[str] = set()
+    for part in raw:
+        host = part.strip().lower()
+        if host.endswith("."):
+            host = host[:-1]
+        if host and _host_chars_safe(host):
+            hosts.add(host)
+    return frozenset(hosts)
+
+
+def validate_endpoint_url(
+    url: str,
+    *,
+    is_public: bool,
+    allowed_hosts: frozenset[str] | None = None,
+) -> bool:
     """Return ``True`` if ``url`` is safe to call for the given network type.
 
     Fail closed: http(s) only; public networks require https and must not point
     at a private/link-local/loopback IP literal or an obviously-private
     hostname; custom networks may only target loopback hosts (local
-    stellar-core / soroban-rpc). DNS-based verification of public hostnames
+    stellar-core / soroban-rpc) plus any host explicitly permitted by the
+    operator allow-list (``STELLAR_ALLOWED_ENDPOINT_HOSTS``).
+
+    The allow-list is ignored for public networks, and every other guard
+    (base-URL restriction, redirect blocking, timeout/size caps, and public
+    DNS checks) still applies. DNS-based verification of public hostnames
     happens at request time (see ``StellarService``).
     """
     parsed = _parse_host(url)
@@ -365,7 +404,9 @@ def validate_endpoint_url(url: str, *, is_public: bool) -> bool:
         if scheme != "https":
             return False
         return not (_host_is_private_literal(host) or _hostname_is_obviously_private(host))
-    return host in _LOOPBACK_HOSTS
+    if host in _LOOPBACK_HOSTS:
+        return True
+    return bool(allowed_hosts) and host in allowed_hosts
 
 
 # ---------------------------------------------------------------------------
@@ -473,18 +514,30 @@ def resolve_network_config(
 
     config = preset() if preset is not None else NetworkConfig.local()
 
+    # Opt-in allow-list for custom (non-public) networks; never for public ones.
+    allowed_hosts = (
+        frozenset()
+        if config.is_public
+        else normalise_allowed_hosts(cfg.get("STELLAR_ALLOWED_ENDPOINT_HOSTS"))
+    )
+
     explicit_horizon = horizon_url or (cfg.get("STELLAR_HORIZON_URL") or "").strip()
     explicit_rpc = rpc_url or (cfg.get("STELLAR_RPC_URL") or "").strip()
 
     if explicit_horizon:
-        if not validate_endpoint_url(explicit_horizon, is_public=config.is_public):
+        if not validate_endpoint_url(
+            explicit_horizon, is_public=config.is_public, allowed_hosts=allowed_hosts
+        ):
             raise StellarError(f"Unsafe Horizon endpoint for network {network}: {explicit_horizon}")
         config.horizon_url = explicit_horizon
     if explicit_rpc:
-        if not validate_endpoint_url(explicit_rpc, is_public=config.is_public):
+        if not validate_endpoint_url(
+            explicit_rpc, is_public=config.is_public, allowed_hosts=allowed_hosts
+        ):
             raise StellarError(f"Unsafe Soroban RPC endpoint for network {network}: {explicit_rpc}")
         config.rpc_url = explicit_rpc
 
+    config.allowed_hosts = allowed_hosts
     return config
 
 
@@ -847,7 +900,9 @@ class StellarService:
         allowed_base = self._config.horizon_url.rstrip("/")
         if not url.startswith(allowed_base + "/"):
             raise NetworkError(f"Refusing out-of-base Stellar request: {url}")
-        if not validate_endpoint_url(url, is_public=self._config.is_public):
+        if not validate_endpoint_url(
+            url, is_public=self._config.is_public, allowed_hosts=self._config.allowed_hosts
+        ):
             raise NetworkError(f"Refusing unsafe Stellar endpoint: {url}")
         self._assert_public_host_resolution(url)
 

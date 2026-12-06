@@ -330,6 +330,32 @@ end-to-end example driving the real `StellarService` and `SorobanRpcClient`.
 - The test suite uses deterministic fixtures and mocked transport (including
   the in-process mock network); no real network access is required.
 
+## Custom endpoints and the allow-list
+
+Custom (`STELLAR_NETWORK=custom`) Horizon/RPC endpoints are loopback-only by
+default (`localhost`, `127.0.0.0/8`, `::1`). To point at a LAN or hosted
+development node, set an explicit, opt-in allow-list of hosts:
+
+```bash
+STELLAR_NETWORK=custom
+STELLAR_HORIZON_URL=http://dev-node.internal:8000
+STELLAR_RPC_URL=http://dev-node.internal:8000/soroban/rpc
+STELLAR_ALLOWED_ENDPOINT_HOSTS="dev-node.internal,10.0.0.5"
+```
+
+`STELLAR_ALLOWED_ENDPOINT_HOSTS` is a comma/whitespace separated list of exact
+hosts. Rules:
+
+- It only takes effect for **custom** networks. Public networks (mainnet,
+  testnet, futurenet) still reject private/loopback/allow-listed hosts.
+- Only `http`/`https` is accepted and the request must stay within the
+  configured base URL.
+- Redirects are still refused, and timeout/size caps still apply.
+- Requests never leave the configured endpoint; DNS is not used to discover
+  new hosts.
+
+Leave the variable empty to keep the safe, loopback-only default.
+
 ## What is not implemented
 
 - Transaction signing/submission, wallets, or custodial features (out of scope
