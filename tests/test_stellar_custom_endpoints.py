@@ -36,17 +36,13 @@ def test_custom_allowlisted_host_accepted():
 
 def test_allowlist_does_not_apply_to_public_networks():
     assert (
-        validate_endpoint_url(
-            "https://192.168.1.50", is_public=True, allowed_hosts=ALLOWED
-        )
+        validate_endpoint_url("https://192.168.1.50", is_public=True, allowed_hosts=ALLOWED)
         is False
     )
 
 
 def test_allowlist_still_requires_http_scheme():
-    assert not validate_endpoint_url(
-        "ftp://192.168.1.50", is_public=False, allowed_hosts=ALLOWED
-    )
+    assert not validate_endpoint_url("ftp://192.168.1.50", is_public=False, allowed_hosts=ALLOWED)
 
 
 def test_normalise_accepts_commas_case_and_trailing_dot():
