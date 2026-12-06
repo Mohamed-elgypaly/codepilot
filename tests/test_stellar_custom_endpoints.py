@@ -2,6 +2,7 @@
 
 import pytest
 
+from app.services.soroban_rpc import SorobanRpcClient
 from app.services.stellar import (
     StellarError,
     normalise_allowed_hosts,
@@ -80,8 +81,6 @@ def test_resolve_custom_endpoint_allowed_with_config(app):
 
 
 def test_soroban_client_allows_allowlisted_custom_endpoint(app):
-    from app.services.soroban_rpc import SorobanRpcClient
-
     app.config["STELLAR_NETWORK"] = "custom"
     app.config["STELLAR_RPC_URL"] = "http://192.168.1.50:8000/rpc"
     app.config["STELLAR_ALLOWED_ENDPOINT_HOSTS"] = "192.168.1.50"
