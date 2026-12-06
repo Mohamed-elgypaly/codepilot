@@ -190,6 +190,11 @@ class Config:
     # pointed at a local `stellar-core`/`soroban-rpc` during development.
     STELLAR_HORIZON_URL = os.getenv("STELLAR_HORIZON_URL", "")
     STELLAR_RPC_URL = os.getenv("STELLAR_RPC_URL", "")
+    # Opt-in allow-list of extra hosts for custom-network Horizon/RPC endpoints
+    # (comma or whitespace separated). Loopback hosts are always allowed for
+    # custom networks; this list additionally permits specific LAN or hosted dev
+    # nodes. It never applies to public networks. Empty means loopback-only.
+    STELLAR_ALLOWED_ENDPOINT_HOSTS = os.getenv("STELLAR_ALLOWED_ENDPOINT_HOSTS", "")
     # Request timeout in seconds for outbound Stellar network calls. A short,
     # fixed timeout keeps SSRF-style probing and slow endpoints bounded.
     STELLAR_REQUEST_TIMEOUT = int(os.getenv("STELLAR_REQUEST_TIMEOUT", "15"))
