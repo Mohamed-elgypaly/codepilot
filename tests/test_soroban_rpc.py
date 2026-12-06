@@ -3,6 +3,7 @@
 import json
 
 import pytest
+import requests
 
 from app.services.soroban_rpc import (
     SorobanRpcClient,
@@ -405,3 +406,41 @@ class TestFactory:
         with app.app_context():
             client = get_soroban_rpc_client()
             assert isinstance(client, SorobanRpcClient)
+
+
+class TestRequestBoundingAndErrorMapping:
+    """Regression coverage for request bounding and error mapping (issue #67)."""
+
+    def test_request_timeout_raises_typed_error(self, app):
+        class _TimeoutSession:
+            def post(self, *args, **kwargs):
+                raise requests.Timeout("timed out")
+
+        with app.app_context():
+            client = SorobanRpcClient(session=_TimeoutSession())
+            with pytest.raises(SorobanRpcUnavailableError):
+                client.get_health()
+
+    def test_max_keys_uses_app_config(self, app):
+        app.config["STELLAR_RPC_MAX_KEYS"] = 2
+        session = _FakeSession(_FakeResponse(200, _rpc_result({})))
+        with app.app_context():
+            client = SorobanRpcClient(session=session)
+            with pytest.raises(SorobanRpcInvalidParamsError):
+                client.get_ledger_entries([SAMPLE_LEDGER_KEY] * 3)
+
+    def test_response_cap_uses_app_config(self, app):
+        app.config["STELLAR_MAX_RESPONSE_BYTES"] = 50
+        session = _FakeSession(_FakeResponse(200, raw=b"x" * 100))
+        with app.app_context():
+            client = SorobanRpcClient(session=session)
+            with pytest.raises(SorobanRpcUnavailableError):
+                client.get_health()
+
+    def test_rpc_error_without_code_maps_to_typed_error(self, app):
+        payload = {"jsonrpc": "2.0", "id": 1, "error": {"message": "nope"}}
+        with app.app_context():
+            client = _client(app, _FakeResponse(200, payload))
+            with pytest.raises(SorobanRpcResponseError) as exc:
+                client.get_health()
+        assert exc.value.code is None
